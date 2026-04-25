@@ -1,0 +1,8 @@
+- [MercadoPago Cybersecurity Challenge](project_mercadopago.md) — Web app security assessment & compliance audit for e-commerce
+- [Anomaly Detection Ensemble Architecture](anomaly_detection_architecture.md) — Three-model soft voting for HTTP log analysis
+- [Module 3 Implementation Complete](implementation_complete.md) — Refined proposal fully implemented with all components
+- [Requirements Alignment Verified](requirements_alignment.md) — 99.8% compliance with all 14 formal requirements verified
+- [Heuristic Module Consolidated](heuristic_module_consolidated.md) — 10 attack patterns in 3 phases (GREEN/ORANGE/PURPLE) ready for implementation
+- [ML Model Optimization (Future)](ml_model_optimization_future.md) — Analysis of IF/LSTM/SVM relevance with heuristics; Phase 2-3 optimization candidates
+- [System Production Status](system_status.md) — Vectorized feature engineering, ML ensemble, 10 heuristic detectors, Flask API, Docker deployment
+- [Phase 3 Dynamic Scoring Decision](phase3_dynamic_scoring_decision.md) — ML retraining + context-aware weights to fix 0.4 ML bottleneck

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Output dirs (regenerated at runtime)
+results/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude CLI cache
+.claude/
+
+# Data (keep code, ignore large data)
+data/
+*.log
+
+# Models — small enough to version (production + archived experiments)
+# Datasets stay ignored above (data/), models go in.
+
+# Environment
+.env
+venv/
+
+# Temporary
+*.tmp
+.temp/

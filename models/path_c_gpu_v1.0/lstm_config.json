@@ -1,0 +1,31 @@
+{
+  "framework": "pytorch",
+  "torch_version": "2.6.0+cu124",
+  "device": "cuda:0",
+  "input_dim": 14,
+  "seq_len": 1,
+  "threshold": 0.01787971891462803,
+  "best_val_loss": 0.01242835447192192,
+  "holdout_metrics": {
+    "anomaly_mean_score": 0.4234623610973358,
+    "normal_mean_score": 0.43535277247428894,
+    "anomaly_mse_mean": 0.012114479206502438,
+    "normal_mse_mean": 0.012389571405947208,
+    "separation_ratio": 0.9777964949607849,
+    "detection_rate": 0.14733333333333334,
+    "false_positive_rate": 0.15285714285714286,
+    "roc_auc": 0.49204000000000003
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 64,
+    "lr": 0.001,
+    "early_stop_patience": 15,
+    "train_samples_normal_only": 5670,
+    "val_samples_normal_only": 630,
+    "holdout_normals": 700,
+    "holdout_anomalies": 3000,
+    "anomaly_samples_total": 3000,
+    "normal_samples_total": 7000
+  }
+}

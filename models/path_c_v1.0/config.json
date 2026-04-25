@@ -1,0 +1,14 @@
+{
+  "split": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "model_mode": "real",
+  "random_state": 42,
+  "ensemble_weights": [
+    0.35,
+    0.45,
+    0.2
+  ]
+}

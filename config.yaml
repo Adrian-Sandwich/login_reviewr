@@ -1,0 +1,314 @@
+# Authentication Anomaly Detection Configuration
+# Adjust these parameters for your specific deployment
+
+# ====== Model Configuration ======
+
+ensemble:
+  # Input feature dimension (must be 14 for authentication-specific features)
+  feature_dim: 14
+
+  # Detection threshold: events with score > threshold are classified as anomalies
+  # Range: [0, 1]
+  # Default: 0.5 (balanced sensitivity/specificity)
+  # Lower (0.3-0.4): High sensitivity, more false positives
+  # Higher (0.6-0.7): Low false positives, may miss some anomalies
+  threshold: 0.5
+
+# ====== ML Model Weights ======
+# Soft voting ensemble combines three models with learned weights
+# Weights must sum to 1.0
+
+ml_weights:
+  # Isolation Forest: Detects outliers in feature space
+  # Weight: 0.35 (35% of ensemble)
+  # Use case: Feature-space anomalies
+  isolation_forest: 0.35
+
+  # LSTM Autoencoder: Learns temporal sequences
+  # Weight: 0.45 (45% of ensemble) - PRIMARY DETECTOR
+  # Use case: Temporal anomalies, sequence patterns
+  lstm_autoencoder: 0.45
+
+  # One-Class SVM: Local density estimation (RBF kernel)
+  # Weight: 0.20 (20% of ensemble)
+  # Use case: Boundary and density anomalies
+  one_class_svm: 0.20
+
+# ====== Hybrid Layer Configuration ======
+# Combines ML scores with explicit rules
+# Formula: s_final = ml_weight × s_ml + rules_weight × s_rules
+
+hybrid_layer:
+  # Machine learning component weight
+  # Higher → trust ML more, adapt to new patterns
+  ml_weight: 0.70
+
+  # Explicit rules component weight
+  # Higher → stricter detection, guaranteed pattern catches
+  rules_weight: 0.30
+
+# ====== Heuristic Detectors Configuration ======
+# Organized by implementation phase (GREEN/ORANGE/PURPLE)
+# Phase 1 (MVP): 5 GREEN detectors (must-have)
+# Phase 2: 3 ORANGE detectors (desirable, if time)
+# Phase 3: 2 PURPLE detectors (advanced, optional)
+# Weights within phase must sum to 1.0
+
+detectors:
+  # PHASE 1 (GREEN) - MVP: 5 detectors, Total weight: 0.45 of rules
+  phase_1_green:
+    credential_stuffing:
+      weight: 0.10
+      enabled: true
+      description: "Distributed, slow attacks: multi-IP + multi-account"
+      params:
+        unique_accounts_threshold: 10
+        failed_window_min: 10
+        unique_ips_bonus: true
+
+    brute_force:
+      weight: 0.10
+      enabled: true
+      description: "Directed attacks: single account, multiple failures"
+      params:
+        consecutive_failure_threshold: 8
+        failure_window_min: 5
+        distributed_ips_check: true
+
+    account_enumeration:
+      weight: 0.08
+      enabled: true
+      description: "Discover valid accounts: rapid username switching"
+      params:
+        unique_identifiers_threshold: 20
+        window_min: 10
+        entropy_feature: true
+
+    account_takeover:
+      weight: 0.12
+      enabled: true
+      description: "Compromise legitimate account: context anomalies"
+      params:
+        new_country_bonus: true
+        new_device_bonus: true
+        failed_before_success_check: true
+        impossible_travel_check: true
+
+    session_hijacking_basic:
+      weight: 0.05
+      enabled: true
+      description: "Session reuse: same session different IP"
+      params:
+        session_distance_km: 500
+        time_window_min: 30
+
+  # PHASE 2 (ORANGE) - Enhancement: 3 detectors, Total weight: 0.28 of rules
+  # (Conditional: implement if Phase 1 stable)
+  phase_2_orange:
+    bot_activity:
+      weight: 0.09
+      enabled: false
+      description: "Automated requests: regular intervals, headless"
+      params:
+        timing_variance_threshold: 0.5
+        headless_detection: true
+        js_challenge_check: true
+
+    distributed_attack:
+      weight: 0.10
+      enabled: false
+      description: "Coordinated campaign: 5+ IPs, same account/campaign"
+      params:
+        distinct_ips_threshold: 5
+        asn_clustering: true
+        temporal_correlation: true
+
+    recovery_abuse:
+      weight: 0.09
+      enabled: false
+      description: "Password reset abuse: multi-account or repeated"
+      params:
+        reset_threshold: 10
+        endpoint_window_min: 15
+        correlation_with_login_fails: true
+
+  # PHASE 3 (PURPLE) - Advanced: 2 detectors, Total weight: 0.15 of rules
+  # (Conditional: implement if Phase 2+ validated)
+  phase_3_purple:
+    control_evasion:
+      weight: 0.07
+      enabled: false
+      description: "API probing: unexpected methods, anomalous payloads"
+      params:
+        unexpected_methods_check: true
+        error_pattern_detection: true
+        request_anomaly_features: true
+
+    session_hijacking_advanced:
+      weight: 0.08
+      enabled: false
+      description: "Token replay: invariants, abrupt changes"
+      params:
+        token_invariant_check: true
+        fingerprint_change_detection: true
+        concurrent_session_analysis: true
+
+# ====== Rules Aggregation ======
+# s_rules = sum(enabled_detector.score * detector.weight) / sum(enabled_weights)
+# When only Phase 1 enabled: normalize to sum=1.0
+# When Phase 2+ enabled: auto-normalize to maintain 0.30 rules weight in hybrid
+
+rules:
+  # Legacy configuration (deprecated, kept for backward compatibility)
+  # Use 'detectors' above for new implementations
+  # This section is superseded by Phase 1/2/3 detector structure
+  enabled: false
+  legacy_note: "Phase 1 MVP uses 5 detectors from phase_1_green"
+
+# ====== Feature Configuration ======
+
+features:
+  # Window sizes for temporal analysis (in minutes)
+  temporal_windows:
+    short: 5      # 5-minute window (activity spikes)
+    medium: 60    # 1-hour window (failure rates)
+    long: 1440    # 24-hour window (daily patterns)
+
+  # Normalization: RobustScaler for outlier resistance
+  normalization:
+    type: "RobustScaler"
+    quantile_range: [25, 75]
+
+# ====== Training Configuration ======
+
+training:
+  # Batch size for LSTM training
+  batch_size: 32
+
+  # Number of epochs for LSTM training
+  epochs: 50
+
+  # Validation split ratio
+  validation_split: 0.2
+
+  # Assumption: first N% of data is normal (non-anomalous)
+  normal_ratio: 0.90
+
+  # LSTM parameters
+  lstm:
+    input_dim: 14
+    encoder_units: [128, 64]
+    bottleneck_dim: 32
+    decoder_units: [64, 128]
+    dropout: 0.2
+    sequence_length: 5
+
+  # Isolation Forest parameters
+  isolation_forest:
+    n_estimators: 100
+    contamination: 0.1
+    random_state: 42
+
+  # One-Class SVM parameters
+  one_class_svm:
+    kernel: "rbf"
+    gamma: "auto"
+    nu: 0.1  # Expected anomaly proportion
+
+# ====== API Configuration ======
+
+api:
+  # Server host and port
+  host: "0.0.0.0"
+  port: 8000
+
+  # Request timeout (seconds)
+  timeout: 30
+
+  # Enable detailed component scores in responses
+  include_component_scores: false
+
+  # Model persistence
+  model_save_path: "./models/ensemble"
+  model_load_on_startup: false
+
+# ====== Performance Targets ======
+# These are design targets based on refined proposal
+
+performance:
+  # Sensitivity to brute-force attacks (≥5 consecutive failures)
+  brute_force_sensitivity: 0.95
+
+  # Detection rate for credential compromise pattern
+  failed_then_success_detection: 0.99
+
+  # False positive rate on normal activity
+  false_positive_rate: 0.03
+
+  # Per-event detection latency (milliseconds)
+  detection_latency_ms: 100
+
+  # Memory usage estimate (MB)
+  memory_usage_mb: 500
+
+# ====== Logging Configuration ======
+
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+  # Log file path (optional)
+  file: null
+  # file: "./logs/anomaly_detection.log"
+
+# ====== Deployment Profiles ======
+# Select a profile matching your use case
+
+profiles:
+  # High sensitivity: Catch more attacks, accept more false positives
+  high_sensitivity:
+    ensemble:
+      threshold: 0.35
+    rules:
+      enabled: true
+    hybrid_layer:
+      ml_weight: 0.6
+      rules_weight: 0.4
+
+  # Balanced: Default configuration
+  balanced:
+    ensemble:
+      threshold: 0.5
+    rules:
+      enabled: true
+    hybrid_layer:
+      ml_weight: 0.7
+      rules_weight: 0.3
+
+  # High specificity: Fewer false positives, stricter detection
+  high_specificity:
+    ensemble:
+      threshold: 0.65
+    rules:
+      enabled: true
+    hybrid_layer:
+      ml_weight: 0.8
+      rules_weight: 0.2
+
+# ====== Monitoring & Alerting ======
+
+monitoring:
+  # Track metrics for observability
+  track_metrics: true
+
+  # Alert if anomaly rate exceeds threshold
+  anomaly_rate_alert_threshold: 0.10  # 10% of events
+
+  # Alert if detection latency exceeds threshold
+  latency_alert_threshold_ms: 200
+
+  # Metrics collection interval (seconds)
+  metrics_interval: 60

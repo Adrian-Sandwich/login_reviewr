@@ -1,0 +1,8 @@
+{
+  "val_mean_score": 0.4984162943004124,
+  "val_std_score": 0.17442658347222104,
+  "val_high_risk": 1502.0,
+  "test_mean_score": 0.5014080566460164,
+  "test_std_score": 0.17818583371154853,
+  "test_high_risk": 1545.0
+}

@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-04-25T10:16:52.321742",
+  "framework": "pytorch+sklearn",
+  "weights": {
+    "if_conservative": 0.0,
+    "if_medium": 0.0,
+    "if_aggressive": 0.0,
+    "lstm": 0.0,
+    "gb": 1.0
+  },
+  "roc_auc": 0.5161005952380953,
+  "per_model_roc_auc": {
+    "if_conservative": 0.48900059523809514,
+    "if_medium": 0.48900059523809514,
+    "if_aggressive": 0.48900059523809514,
+    "gb": 0.5161005952380953,
+    "lstm": 0.4847708333333333
+  },
+  "test_metrics": {
+    "samples": 2000,
+    "anomalies": 600,
+    "normals": 1400,
+    "anomaly_score_mean": 0.30174101991337704,
+    "normal_score_mean": 0.30091773210331985,
+    "separation_ratio": 1.0027359232182917
+  }
+}
