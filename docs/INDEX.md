@@ -8,6 +8,46 @@ Phase 2 ML + Phase 4.5 heuristic engine. See
 
 ---
 
+## Recommended reading order (linear, ~90 min for the full path)
+
+If you're new to this repo, read in this order:
+
+| # | File | Time | Why this position |
+|---|---|---|---|
+| 1 | [`../README.md`](../README.md) | 5 min | Repo entry point — what this is, quick start, structure |
+| 2 | [`INDEX.md`](INDEX.md) (this file) | 5 min | Documentation map with role-based navigation |
+| 3 | [`Requerimentos.pdf`](Requerimentos.pdf) and [`Challenge - Compliance Cybersecurity Candidate.pdf`](Challenge%20-%20Compliance%20Cybersecurity%20Candidate.pdf) | 10 min | The challenge originals — understand the problem before the solution |
+| 4 | [`../PRODUCTION_STATUS.md`](../PRODUCTION_STATUS.md) | 5 min | Current state: ROBUST verdict, 0.1% evasion. Sets the stage. |
+| 5 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | 10 min | ASCII diagrams of components, tier system, scoring logic |
+| 6 | [`PIPELINE.md`](PIPELINE.md) | 10 min | How an event flows (data / scoring / training) + walkthrough |
+| 7 | [`metrics/`](metrics/) — 4 PNGs + README | 5 min | Visual evidence of the verdict and the "more data" experiment |
+| 8 | [`CHANGELOG.md`](CHANGELOG.md) | 15 min | **Critical.** Phase 1 → 4.5 timeline with decisions, why each thing was done, postmortems. Without this, the system looks arbitrary. |
+| 9 | [`TECHNICAL_SPECIFICATION.md`](TECHNICAL_SPECIFICATION.md) | 30-40 min | Full technical contract — only if you'll touch code or audit deeply |
+| 10 | [`REQUIREMENTS_ALIGNMENT_AUDIT.md`](REQUIREMENTS_ALIGNMENT_AUDIT.md) | 10 min | 14 directives → implementation mapping. For compliance/auditor. |
+| 11 | [`AUDIT_REPORT.md`](AUDIT_REPORT.md) | 5 min | Doc ↔ code consistency check. Validates credibility of the docs. |
+| 12 | [`REPO_INVENTORY.md`](REPO_INVENTORY.md) and [`FILE_INDEX.md`](FILE_INDEX.md) | 10 min | Search references — what's production / legacy / cruft |
+| 13 | [`QUICKSTART.md`](QUICKSTART.md) and [`../RUN_API.md`](../RUN_API.md) | 5 min | How to run the system locally. For deployment. |
+
+### Shortcuts by intent
+
+| Intent | Time | Order |
+|---|---|---|
+| Just understand what this is | 10 min | 1 → 2 → 4 |
+| Technical understanding without auditing | 35 min | 1 → 2 → 3 → 5 → 6 → 7 → 8 |
+| Auditor / compliance | 40 min | 1 → 3 (PDFs) → 4 → 9 → 10 → 11 |
+| Going to deploy | 15 min | 1 → 4 → 13 + run `pytest tests/test_heuristic_engine.py` |
+| Going to touch code | 60 min | 1 → 2 → 5 → 6 → 8 → 9 → tests + `heuristic_rules.py` |
+
+### If you only read one thing
+
+**[`CHANGELOG.md`](CHANGELOG.md)**. It's where the "why" lives. Without
+it you might wonder: why is the ML score ~random but the system works
+(answered: Phase 4B), why is there a `legacy/` folder (Phase 3 fail),
+why default `phase=3` (the AUDIT bug fix). The system architecture
+makes sense backwards through the changelog.
+
+---
+
 ## Start by who you are
 
 ### 👨‍💻 New developer onboarding (~30 min)

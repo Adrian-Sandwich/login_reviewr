@@ -44,8 +44,30 @@ def info():
         "system": "Hybrid Authentication Risk Scoring",
         "phase": 3,
         "detectors": len(scoring_system.rules_engine.detectors),
-        "ml_weight": 0.7,
-        "rules_weight": 0.3,
+        "weighting": "dynamic (Phase 4.5)",
+        "weight_regimes": {
+            "tier1_high_confidence": {
+                "trigger": "Tier-1 detector fired (Session FP / Geo Velocity / Account Attempt Velocity) >= 0.7",
+                "ml_weight": 0.15,
+                "rules_weight": 0.85,
+                "threshold_alert": 0.25,
+                "threshold_block": 0.55,
+            },
+            "tier2_strong_signal": {
+                "trigger": "rules_score > 0.7 (no Tier-1)",
+                "ml_weight": 0.25,
+                "rules_weight": 0.75,
+                "threshold_alert": 0.35,
+                "threshold_block": 0.65,
+            },
+            "default": {
+                "trigger": "no strong signal",
+                "ml_weight": 0.40,
+                "rules_weight": 0.60,
+                "threshold_alert": 0.40,
+                "threshold_block": 0.70,
+            },
+        },
         "decisions": ["ALLOW", "CHALLENGE", "ALERT", "BLOCK"],
         "endpoints": [
             "GET /health",
