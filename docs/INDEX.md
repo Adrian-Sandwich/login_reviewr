@@ -62,6 +62,11 @@ makes sense backwards through the changelog.
 3. [`metrics/`](metrics/) — visual evidence of detection performance
 4. [`../tests/test_heuristic_engine.py`](../tests/test_heuristic_engine.py) — `pytest` to verify the engine still passes
 
+### 🔌 API consumer / integrator (~10 min)
+1. [`API_CONTRACT.md`](API_CONTRACT.md) — payload schema, error format, copy-paste curl examples (legitimate + session-hijack + brute-force)
+2. `GET /info` on the running service — same schema, returned live
+3. [`../RUN_API.md`](../RUN_API.md) — only if you need to start the service yourself
+
 ### 🔍 Auditor / compliance reviewer (~45 min)
 1. [`Requerimentos.pdf`](Requerimentos.pdf) — original requirements
 2. [`REQUIREMENTS_ALIGNMENT_AUDIT.md`](REQUIREMENTS_ALIGNMENT_AUDIT.md) — 14 directives → implementation mapping
@@ -82,6 +87,7 @@ makes sense backwards through the changelog.
 | Document | Purpose | Length |
 |---|---|---|
 | [`../PRODUCTION_STATUS.md`](../PRODUCTION_STATUS.md) | **Live status, current verdict, recent changes** | ~250 lines |
+| [`API_CONTRACT.md`](API_CONTRACT.md) | **Authoritative request/response schema + curl examples** for `/score/event`, `/score/batch` (validated against the running container) | ~290 lines |
 | [`QUICKSTART.md`](QUICKSTART.md) | 5-minute local setup | ~300 lines |
 | [`../RUN_API.md`](../RUN_API.md) | API startup, endpoints, smoke test | ~200 lines |
 | [`../legacy/phase_2/docs/DEPLOYMENT_GUIDE.md`](../legacy/phase_2/docs/DEPLOYMENT_GUIDE.md) | Docker / production deployment | ~430 lines |

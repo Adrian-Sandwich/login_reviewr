@@ -79,6 +79,29 @@ def info():
             "POST /save-model",
             "POST /load-model",
         ],
+        "request_schema": {
+            "required": {
+                "timestamp": "ISO 8601 string (e.g. 2026-04-26T22:50:00Z)",
+                "source_ip": "valid IPv4 or IPv6 (strict)",
+                "username": "1-256 chars, email or alphanumeric",
+                "login_result": "'success' or 'failure'",
+                "http_method": "GET | POST | PUT | DELETE | PATCH | OPTIONS | HEAD",
+                "path": "must start with /",
+                "status_code": "int in 100-599",
+                "user_agent": "non-empty string",
+                "session_id": "non-empty string",
+                "request_id": "non-empty string",
+            },
+            "optional": {
+                "geolocation": "free-form region key (e.g. 'MX-CDMX'); used by Geolocation Velocity detector",
+                "rtt_ms": "float 0-1e7; validated but not consumed by current detectors",
+            },
+            "notes": [
+                "Use POST /score/batch for evaluation — temporal detectors need shared context across events.",
+                "POST /score/event scores in isolation; most temporal detectors return 0.",
+                "Full contract with curl examples: docs/API_CONTRACT.md",
+            ],
+        },
     }), 200
 
 

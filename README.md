@@ -31,6 +31,18 @@ docker-compose up -d
 For full setup details see [`docs/QUICKSTART.md`](docs/QUICKSTART.md)
 and [`RUN_API.md`](RUN_API.md).
 
+### Try the API
+
+The full request/response contract — including required fields, validation
+rules, and copy-paste curl examples that produce `ALLOW` and `BLOCK`
+decisions — is in [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md).
+
+`GET /info` is also self-documenting and returns the live request schema:
+
+```bash
+curl http://localhost:5000/info | jq
+```
+
 ---
 
 ## Repository structure
